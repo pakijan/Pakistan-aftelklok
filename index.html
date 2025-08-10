@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aftelklok Pakistan</title>
+<link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/3/32/Flag_of_Pakistan.png">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: white;
+        background: black;
+    }
+    #countdown {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 2em;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        z-index: 2;
+    }
+    #fact {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 1.2em;
+        background: rgba(0,0,0,0.4);
+        padding: 10px;
+        z-index: 2;
+    }
+    #musicPrompt {
+        position: absolute;
+        bottom: 60px;
+        right: 20px;
+        background: rgba(0,0,0,0.5);
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 1em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        z-index: 3;
+    }
+    iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        z-index: 1;
+    }
+</style>
+</head>
+<body>
+
+<div id="countdown"></div>
+
+<div id="fact"></div>
+
+<div id="musicPrompt"><span>🎵</span><span>Klik voor muziek</span></div>
+
+<iframe id="pakistanVideo"
+    src="https://www.youtube.com/embed/G8H3sIG7g3c?autoplay=1&mute=1&loop=1&playlist=G8H3sIG7g3c&enablejsapi=1&controls=0&modestbranding=1"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+</iframe>
+
+<script>
+// Countdown
+function updateCountdown() {
+    const eventDate = new Date('August 14, 2025 07:30:00').getTime();
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "De tijd is aangebroken!";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "u " + minutes + "m " + seconds + "s";
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Facts
+const facts = [
+    "Pakistan heeft de hoogste asfaltweg ter wereld: de Karakoram Highway.",
+    "K2, de op één na hoogste berg ter wereld, ligt in Pakistan.",
+    "Pakistan produceert enkele van de beste mango’s ter wereld.",
+    "De stad Lahore staat bekend om zijn rijke geschiedenis en cultuur.",
+    "Pakistan heeft één van de grootste irrigatiesystemen ter wereld.",
+    "Het Baltoro-gletsjergebied is een paradijs voor bergbeklimmers."
+];
+let factIndex = 0;
+function showNextFact() {
+    document.getElementById("fact").textContent = facts[factIndex];
+    factIndex = (factIndex + 1) % facts.length;
+}
+setInterval(showNextFact, 10000);
+showNextFact();
+
+// Music control
+let musicPrompt = document.getElementById("musicPrompt");
+let player;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('pakistanVideo');
+}
+
+musicPrompt.addEventListener("click", function() {
+    player.unMute();
+    player.setVolume(100);
+    musicPrompt.style.display = "none";
+});
+
+// Load YouTube API
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+</script>
+
+</body>
+</html>
